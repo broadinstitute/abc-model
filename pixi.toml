@@ -12,7 +12,6 @@ matplotlib = ">=3.8"
 numba = ">=0.60"
 numpy = ">=2.0"
 pandas = ">=2.2"
-polars = ">=1.0"
 pooch = ">=1.8"
 pyarrow = ">=15"
 pybigwig = ">=0.3.22"
@@ -63,7 +62,7 @@ pandas2 = { features = ["hic", "pandas2", "dev"] }
 [tasks]
 lint = "pre-commit run --all-files"
 test = "pytest -n 4 -m 'not golden'"
-test-golden = "pytest -m 'golden and not genome' tests/golden"
+test-golden = "pytest -n 4 -m 'golden and not genome' tests/golden"
 test-genome = "pytest -m genome tests/golden"
 
 [feature.docs.tasks]
