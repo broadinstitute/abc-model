@@ -1,16 +1,30 @@
-"""Reference annotations shipped with the package."""
+"""Reference annotations in a local directory.
+
+The files are not part of the package. They are read from ``$ABCMODEL_DATA``, else from
+``/scratch/$USER/reference/abcmodel-0.1`` when it exists, else from ``~/.cache/abcmodel-0.1``.
+"""
 
 from __future__ import annotations
 
+import os
 from collections.abc import Sequence
 from dataclasses import dataclass
-from importlib.resources import files
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 GENOMES = ("hg38", "hg19")
+SCRATCH = Path("/scratch") / os.environ.get("USER", "") / "reference" / "abcmodel-0.1"
+
+
+def data_dir() -> Path:
+    """Directory of the reference files."""
+    if os.environ.get("ABCMODEL_DATA"):
+        return Path(os.environ["ABCMODEL_DATA"])
+    if SCRATCH.is_dir():
+        return SCRATCH
+    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "abcmodel-0.1"
 
 
 @dataclass(frozen=True)
@@ -28,10 +42,10 @@ class Reference:
 
 
 def load(genome: str = "hg38") -> Reference:
-    """Return the packaged reference files for ``genome``."""
+    """Return the reference files for ``genome`` in :func:`data_dir`."""
     if genome not in GENOMES:
         raise ValueError(f"unknown genome {genome!r}; available: {', '.join(GENOMES)}")
-    data = Path(str(files("abcmodel") / "data"))
+    data = data_dir()
     build = data / genome
     return Reference(
         genome=genome,

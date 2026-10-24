@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-10-23)
+
+- Reference files are no longer part of the package. They are read from `$ABCMODEL_DATA`, else
+  from `/scratch/$USER/reference/abcmodel-0.1`, else from `~/.cache/abcmodel-0.1`, with the layout
+  of the former `src/abcmodel/data` (`hg38/`, `hg19/`, `qnorm_K562.tsv`, `ubiquitous_genes.txt`,
+  `abc_thresholds.tsv`). Results are unchanged.
+
 ## 0.1.0 (2026-10-23)
 
 First release of the Python rewrite of the ABC pipeline, compatible with legacy commit `92ac503`: with the shims in `tests/golden/legacy.py`, it reproduces the legacy outputs exactly. Fixes for this version go to the `legacy` branch.
