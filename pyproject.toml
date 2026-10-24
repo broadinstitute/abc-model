@@ -60,6 +60,7 @@ Documentation = "https://abc-model.readthedocs.io"
 [tool.hatch.version]
 source = "vcs"
 fallback-version = "0.0.0"
+raw-options = { version_scheme = "release-branch-semver" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/abcmodel"]
